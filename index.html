@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Satermia — Sacos térmicos de semillas</title>
+<style>
+  @font-face{
+    font-family:'Inter';
+    src:url('assets/fonts/Inter.woff2') format('woff2');
+    font-weight:100 900;
+    font-style:normal;
+    font-display:swap;
+  }
+  :root{
+    --ink:#211d1a;
+    --paper:#fbf8f4;
+    --paper-alt:#f3ede3;
+    --muted:#6b6259;
+    --accent:#4a6a4d;
+    --accent-dark:#33482f;
+    --line:#e6ddd0;
+    --radius:16px;
+    --shadow:0 10px 30px -12px rgba(33,29,26,.18);
+    --maxw:640px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:"Inter",-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-0.01em;margin:0}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:80px}
+
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(251,248,244,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav img{height:38px;width:auto}
+  .nav-links{display:flex;gap:28px;font-size:14.5px;letter-spacing:.02em}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--accent-dark)}
+  .nav-cta{
+    display:inline-block;
+    padding:9px 20px;
+    border-radius:999px;
+    background:var(--accent-dark);
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent)}
+
+  .hero{
+    position:relative;
+    min-height:min(92vh,760px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    isolation:isolate;
+    background:var(--paper);
+    padding-top:1px;
+  }
+  .hero img.bg{
+    position:absolute;
+    top:1px;
+    right:0;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:calc(100% - 1px);
+    object-fit:cover;
+    object-position:30% 20%;
+    z-index:-2;
+  }
+  .hero .scrim{
+    position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(20,18,15,.35) 0%,rgba(20,18,15,.55) 60%,rgba(20,18,15,.75) 100%);
+  }
+  .hero .content{
+    color:#fefefe;
+    max-width:640px;
+    padding:40px 20px;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#f1e7d6;
+    border:1px solid rgba(255,255,255,.4);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(32px,5.5vw,52px);line-height:1.1;margin-bottom:20px}
+  .hero p{font-size:clamp(15px,2vw,18px);color:#f1ece3;margin:0 0 32px;max-width:520px;margin-left:auto;margin-right:auto}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  .btn{
+    display:inline-block;
+    padding:14px 30px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{background:#fefefe;color:var(--accent-dark)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn-outline{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.12)}
+  .btn-dark{background:var(--accent-dark);color:#fff}
+  .btn-dark:hover{background:var(--accent);transform:translateY(-2px)}
+
+  .lead-band{
+    background:var(--paper-alt);
+    padding:56px 24px;
+  }
+  .lead{
+    text-align:center;
+    max-width:720px;
+    margin:0 auto;
+    color:var(--muted);
+    font-size:16.5px;
+  }
+  .lead strong{color:var(--ink)}
+
+  .badges{
+    display:flex;
+    gap:32px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:36px;
+    font-size:13.5px;
+    color:var(--muted);
+  }
+  .badges span{display:flex;align-items:center;gap:8px}
+  .badges .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+  .gallery-section{padding:72px 0 24px}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 40px;padding:0 24px}
+  .section-head h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+  .section-head p{color:var(--muted);margin:0;font-size:15.5px}
+
+  .slideshow{
+    display:flex;
+    flex-flow:row wrap;
+    gap:14px;
+    justify-content:center;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:4px 24px 20px;
+  }
+  .slideshow a{
+    position:relative;
+    display:block;
+    width:176px;
+    height:176px;
+    border-radius:var(--radius);
+    flex:0 0 auto;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .slideshow a img{width:100%;height:100%;object-fit:cover;transition:filter .2s ease}
+  .slideshow a:hover img{filter:brightness(0.45)}
+  .tile-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:12px;
+    color:#fff;
+    font-weight:600;
+    font-size:14px;
+    opacity:0;
+    transition:opacity .2s ease;
+    pointer-events:none;
+  }
+  .slideshow a:hover .tile-overlay{opacity:1}
+
+  .video-wrap{max-width:var(--maxw);margin:12px auto 80px;padding:0 48px}
+  .video-frame{
+    position:relative;border-radius:var(--radius);
+    overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow);
+  }
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .cols-section{background:var(--paper-alt);padding:80px 0}
+  .cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+    align-items:center;
+  }
+  .cols img{border-radius:var(--radius);object-fit:cover;aspect-ratio:1/1;box-shadow:var(--shadow)}
+  .cols h2{font-size:clamp(24px,3vw,30px);margin-bottom:20px}
+  .use-block{margin-bottom:18px}
+  .use-block .tag{
+    display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--accent-dark);font-weight:700;margin-bottom:4px;
+  }
+  .use-block p{margin:0;color:var(--muted);font-size:15px}
+  .cols .btn{margin-top:12px}
+
+  .faq-section{padding:80px 0}
+  .faq{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .faq-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 26px;
+  }
+  .faq-card h3{font-size:17px;margin-bottom:10px}
+  .faq-card p{color:var(--muted);font-size:14.5px;margin:0}
+
+  .full-image{max-width:var(--maxw);margin:0 auto 80px;padding:0 48px}
+  .full-image img{border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  .contact-section{background:var(--accent-dark);color:#fefefe;padding:80px 0}
+  .contact{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .contact .section-head h2{color:#fff}
+  .contact .section-head p{color:#d8e0d3}
+  .contact form{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .contact label{font-size:13.5px;color:#e6ecdf}
+  .contact input, .contact textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:10px;
+    font-family:inherit;
+    font-size:15px;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+  }
+  .contact input::placeholder, .contact textarea::placeholder{color:rgba(255,255,255,.5)}
+  .contact input:focus, .contact textarea:focus{outline:2px solid #fff;outline-offset:1px}
+  .contact textarea{min-height:120px;resize:vertical}
+  .contact button{
+    align-self:flex-start;
+    padding:13px 30px;
+    border:0;
+    border-radius:999px;
+    background:#fff;
+    color:var(--accent-dark);
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .contact button:hover{transform:translateY(-2px)}
+  .contact button[disabled]{opacity:.6;cursor:default;transform:none}
+  .contact-status{margin:0;font-size:14px;min-height:1.2em}
+  .contact-status.ok{color:#c8e6c9}
+  .contact-status.error{color:#f7c6c6}
+
+  footer.site{
+    text-align:center;
+    padding:36px 24px;
+    color:var(--muted);
+    font-size:13px;
+    background:var(--paper);
+  }
+  footer.site .flogo{height:22px;opacity:.7;margin:0 auto 10px}
+
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .cols{grid-template-columns:1fr;gap:32px}
+    .faq{grid-template-columns:1fr}
+    .slideshow{gap:10px}
+    .slideshow a{width:calc(33.333% - 7px);height:auto;aspect-ratio:1/1}
+  }
+  @media (max-width:520px){
+    .hero{min-height:88vh}
+    .badges{gap:18px}
+    .lead-band{padding:44px 20px}
+    .gallery-section{padding:56px 0 16px}
+    .cols-section, .faq-section, .contact-section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav">
+    <img src="assets/logo-no-bckgnd.png" alt="Satermia" />
+    <div class="nav-links">
+      <a href="#producto">Producto</a>
+      <a href="#uso">Cómo se usa</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="nav-cta" href="https://www.amazon.es/Saco-Semillas-Microondas-semillas-microondas/dp/B0DF6CKDX8" target="_blank" rel="noopener">Comprar</a>
+  </nav>
+</header>
+
+<section class="hero" id="producto">
+  <img class="bg" src="assets/header-image.jpeg" alt="" />
+  <div class="scrim"></div>
+  <div class="content">
+    <span class="eyebrow">100% algodón · semillas y lavanda</span>
+    <h1>Sacos térmicos de semillas</h1>
+    <p>Confeccionados con la mejor selección de semillas y lavanda: la solución efectiva y natural para aliviar dolores y molestias, sin malos olores.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://www.amazon.es/Saco-Semillas-Microondas-semillas-microondas/dp/B0DF6CKDX8" target="_blank" rel="noopener">Comprar en Amazon</a>
+      <a class="btn btn-outline" href="#uso">Cómo se usa</a>
+    </div>
+  </div>
+</section>
+
+<div class="lead-band">
+  <p class="lead"><strong>Tejido de alta calidad 100% algodón</strong>, tacto extra suave y perfecta distribución del relleno para una mejor acción. La solución efectiva y natural para aliviar dolores y molestias con acción calmante y desinflamatoria.</p>
+  <div class="badges">
+    <span><i class="dot"></i>100% algodón</span>
+    <span><i class="dot"></i>Semillas + lavanda natural</span>
+    <span><i class="dot"></i>Uso frío y calor</span>
+    <span><i class="dot"></i>Sin malos olores</span>
+  </div>
+</div>
+
+<section class="gallery-section">
+  <div class="section-head">
+    <h2>El saco, en detalle</h2>
+    <p>Textura, acabado y confección — visto de cerca.</p>
+  </div>
+  <div class="slideshow">
+    <a href="" class="tile"><img src="assets/4-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/3-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/2-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/13-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/11-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/1-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/10-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/9-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/12-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/7-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/6-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/5-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+    <a href="" class="tile"><img src="assets/8-large.jpg" alt="" loading="lazy"><span class="tile-overlay">Click para comprar</span></a>
+  </div>
+</section>
+
+<div class="video-wrap">
+  <div class="video-frame">
+    <iframe src="https://www.youtube.com/embed/jybjlwjPXaE" title="Sacos térmicos Satermia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+  </div>
+</div>
+
+<section class="cols-section" id="uso">
+  <div class="cols">
+    <img src="assets/2-hueso-y-lavanda-1.jpg" alt="" />
+    <div>
+      <h2>Instrucciones y formas de uso</h2>
+      <div class="use-block">
+        <span class="tag">Aplicación en frío</span>
+        <p>Meter en una bolsa plástica hermética durante 1 hora en el congelador. Ideal para: dolores de cabeza, fiebre, golpes, inflamaciones, torceduras, quemaduras y dolores de muelas.</p>
+      </div>
+      <div class="use-block">
+        <span class="tag">Aplicación en caliente</span>
+        <p>Meter en el microondas sin rozar las paredes durante 1–2 minutos, según la potencia. O en el horno envuelto en papel de aluminio a 150° durante 2 minutos. Ideal para: dolores cervicales y de espalda, reuma, ciática, cólicos, contracturas, dolores menstruales — y también para calentar la cama.</p>
+      </div>
+      <a class="btn btn-dark" href="https://www.amazon.es/Saco-Semillas-Microondas-semillas-microondas/dp/B0DF68MX6Y" target="_blank" rel="noopener">¿Dónde comprar?</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="section-head">
+    <h2>Preguntas frecuentes</h2>
+  </div>
+  <div class="faq">
+    <div class="faq-card">
+      <h3>¿Qué es?</h3>
+      <p>El saco térmico de semillas es un producto hecho de algodón 100%, semillas y lavanda.</p>
+    </div>
+    <div class="faq-card">
+      <h3>¿Para qué sirve?</h3>
+      <p><strong>En frío:</strong> dolores de cabeza, fiebre, golpes, inflamaciones, torceduras, quemaduras y dolores de muelas.<br><strong>En calor:</strong> dolores cervicales y de espalda, reuma, ciática, cólicos, contracturas y dolores menstruales. También para calentar la cama.</p>
+    </div>
+    <div class="faq-card">
+      <h3>¿Qué olor tiene?</h3>
+      <p>Huele a lavanda gracias a sus semillas naturales, que al calentarse liberan un aroma suave y relajante, ideal para momentos de descanso.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-image">
+  <img src="assets/4-descripcion-2.jpg" alt="" />
+</div>
+
+<section class="contact-section" id="contacto">
+  <div class="contact">
+    <div class="section-head">
+      <h2>Ponte en contacto con nosotros</h2>
+      <p>¿Tienes dudas sobre el producto? Escríbenos.</p>
+    </div>
+    <form id="contact-form" action="https://formspree.io/f/mppakpjq" method="POST">
+      <div class="field">
+        <label for="name">Nombre (obligatorio)</label>
+        <input id="name" name="name" type="text" required placeholder="Tu nombre" />
+      </div>
+      <div class="field">
+        <label for="email">Email (obligatorio)</label>
+        <input id="email" name="email" type="email" required placeholder="tu@email.com" />
+      </div>
+      <div class="field">
+        <label for="message">Mensaje</label>
+        <textarea id="message" name="message" placeholder="Escribe tu mensaje..."></textarea>
+      </div>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+      <button type="submit">Enviar</button>
+      <p id="contact-status" class="contact-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  <img class="flogo" src="assets/logo-no-bckgnd.png" alt="" />
+  <p>Satermia® es una marca registrada. © 2026 Satermia. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('contact-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.className = 'contact-status';
+    status.textContent = 'Enviando…';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response){
+      if (response.ok) {
+        status.className = 'contact-status ok';
+        status.textContent = 'Gracias por tu mensaje. Te responderemos pronto.';
+        form.reset();
+      } else {
+        status.className = 'contact-status error';
+        status.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo.';
+      }
+    }).catch(function(){
+      status.className = 'contact-status error';
+      status.textContent = 'No se pudo enviar el mensaje. Comprueba tu conexión.';
+    }).finally(function(){
+      button.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
